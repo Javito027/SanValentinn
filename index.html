@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>¿Quieres ser mi San Valentín? 💘</title>
+  <style>
+    :root{
+      --bg1:#ffdde8;
+      --bg2:#ffd1f7;
+      --card:#ffffffcc;
+      --ink:#2b1b2a;
+      --shadow: 0 20px 60px rgba(0,0,0,.14);
+      --soft: 0 12px 30px rgba(0,0,0,.12);
+      --radius: 28px;
+      --hot:#ff2e63;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--ink);
+      min-height:100vh;
+      overflow:hidden;
+      background:
+        radial-gradient(1400px 800px at 15% 10%, #fff 0%, transparent 55%),
+        radial-gradient(900px 700px at 85% 0%, #fff 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      display:grid;
+      place-items:center;
+    }
+
+    /* Corazones flotando */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:0;
+    }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      opacity:.85;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,.18));
+      animation: floatUp linear forwards;
+      user-select:none;
+      transform: translate(-50%, -50%);
+    }
+    @keyframes floatUp{
+      0%   { transform: translate(-50%, 0) rotate(0deg) scale(1); opacity:0; }
+      10%  { opacity:.9; }
+      100% { transform: translate(-50%, -120vh) rotate(260deg) scale(1.2); opacity:0; }
+    }
+
+    .container{ width:min(980px, 92vw); position:relative; z-index:2; }
+    .card{
+      background:var(--card);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: var(--radius);
+      padding: clamp(18px, 3.4vw, 34px);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .sparkle{
+      position:absolute; inset:-120px;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,.9), transparent 25%),
+        radial-gradient(circle at 70% 20%, rgba(255,255,255,.8), transparent 22%),
+        radial-gradient(circle at 60% 70%, rgba(255,255,255,.65), transparent 28%),
+        radial-gradient(circle at 25% 80%, rgba(255,255,255,.75), transparent 26%);
+      opacity:.65;
+      transform: rotate(8deg);
+      pointer-events:none;
+      z-index:0;
+    }
+
+    /* Glitch */
+    .glitchy{
+      animation: glitch 160ms linear infinite;
+      filter: contrast(1.06) saturate(1.05);
+    }
+    @keyframes glitch{
+      0%{ transform: translate(0,0) }
+      20%{ transform: translate(-1px,1px) }
+      40%{ transform: translate(1px,-1px) }
+      60%{ transform: translate(-1px,-1px) }
+      80%{ transform: translate(1px,1px) }
+      100%{ transform: translate(0,0) }
+    }
+
+    .top{ display:flex; gap:24px; align-items:center; justify-content:space-between; flex-wrap:wrap; position:relative; z-index:1; }
+    h1{ margin:0; font-size: clamp(30px, 5vw, 54px); line-height:1.02; }
+    .subtitle{ margin:10px 0 0; font-size: clamp(14px, 2.2vw, 18px); opacity:.85; }
+    .badge{
+      display:inline-flex; align-items:center; gap:10px;
+      padding: 10px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: var(--soft);
+      font-weight:900;
+      white-space:nowrap;
+      position:relative;
+      z-index:1;
+    }
+
+    .stage{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      align-items:stretch;
+      position:relative;
+      z-index:1;
+    }
+    @media (max-width: 860px){ .stage{ grid-template-columns: 1fr; } }
+
+    .panel{
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(255,255,255,.65);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: var(--soft);
+      position:relative;
+      overflow:hidden;
+      z-index:1;
+    }
+
+    .question{ font-size: clamp(20px, 3.2vw, 28px); margin: 0 0 14px; font-weight: 900; }
+
+    .btnRow{
+      display:flex;
+      gap: 14px;
+      flex-wrap:wrap;
+      align-items:center;
+      position:relative;
+      min-height: 130px;
+      z-index:5;
+    }
+
+    button{
+      border:none;
+      border-radius:999px;
+      padding:14px 18px;
+      font-size:18px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow: 0 12px 26px rgba(0,0,0,.14);
+      transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
+      user-select:none;
+      position:relative;
+      z-index:10;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active{ transform: translateY(2px) scale(.98); }
+
+    .yes{
+      background: linear-gradient(135deg, #34d399, #22c55e);
+      color:#fff;
+    }
+    .yes:hover{ filter: brightness(1.05); transform: translateY(-1px) scale(1.02); }
+
+    .no{
+      background: linear-gradient(135deg, #fb7185, #ef4444);
+      color:#fff;
+      position:absolute;
+      left: 180px;
+      top: 0px;
+    }
+
+    .cloneNo{
+      position:absolute;
+      background: linear-gradient(135deg, #ff9aa2, #ff6b6b);
+      color:#fff;
+      border:none;
+      border-radius:999px;
+      padding:12px 16px;
+      font-size:16px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow: 0 12px 26px rgba(0,0,0,.14);
+      z-index:9;
+      opacity:.96;
+      transform: rotate(-6deg);
+    }
+
+    .hint{ margin: 14px 0 0; opacity:.82; font-size: 14px; line-height:1.35; }
+    .tiny{ font-size:12px; opacity:.65; margin-top:6px; }
+
+    .meter{
+      margin-top: 10px;
+      height: 12px;
+      background: rgba(0,0,0,.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.55);
+    }
+    .meter > div{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(255,46,99,.95), rgba(255,77,135,.95));
+      transition: width .18s ease;
+    }
+
+    .boss{
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.6);
+      border: 1px solid rgba(255,255,255,.75);
+      box-shadow: var(--soft);
+      display:none;
+    }
+    .boss.show{ display:block; }
+    .bossTitle{ font-weight: 1000; margin-bottom: 8px; }
+    .bossBar{
+      height: 12px;
+      background: rgba(0,0,0,.08);
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.55);
+    }
+    .bossFill{
+      height:100%;
+      width:100%;
+      background: linear-gradient(90deg, rgba(239,68,68,.95), rgba(255,46,99,.95));
+      transition: width .14s ease;
+    }
+
+    /* “cookies” troll */
+    .cookies{
+      position:fixed;
+      left: 50%;
+      top: 16px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.8);
+      border:1px solid rgba(255,255,255,.75);
+      box-shadow: var(--soft);
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-weight: 900;
+      z-index: 10000;
+      display:none;
+      max-width: min(720px, 92vw);
+    }
+    .cookies.show{ display:flex; gap:10px; align-items:center; justify-content:space-between; }
+    .cookies small{ font-weight:800; opacity:.75; display:block; margin-top:4px; }
+    .cookieBtns{ display:flex; gap:10px; align-items:center; }
+    .cookieBtn{
+      border:none; border-radius:999px; padding:10px 12px; font-weight:1000;
+      cursor:pointer;
+      box-shadow: 0 12px 26px rgba(0,0,0,.12);
+      background: linear-gradient(135deg, #a78bfa, #ec4899);
+      color:#fff;
+      white-space:nowrap;
+    }
+
+    /* Captcha troll */
+    .modal{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.25);
+      display:none;
+      place-items:center;
+      z-index: 10001;
+      padding: 18px;
+    }
+    .modal.show{ display:grid; }
+    .modalCard{
+      width:min(560px, 95vw);
+      background: rgba(255,255,255,.88);
+      border:1px solid rgba(255,255,255,.8);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .modalTitle{ font-weight:1000; font-size:18px; margin-bottom:10px; }
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .tile{
+      border-radius: 16px;
+      padding: 18px 0;
+      text-align:center;
+      font-size: 26px;
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(255,255,255,.8);
+      cursor:pointer;
+      user-select:none;
+      transition: transform .08s ease;
+      font-weight:900;
+    }
+    .tile:active{ transform: scale(.98); }
+    .modalBtns{
+      display:flex;
+      gap: 10px;
+      justify-content:flex-end;
+      margin-top: 12px;
+    }
+    .modalBtn{
+      border:none; border-radius:999px; padding:10px 12px; font-weight:1000;
+      cursor:pointer;
+      box-shadow: 0 12px 26px rgba(0,0,0,.12);
+      background: rgba(0,0,0,.08);
+    }
+
+    .result{
+      display:grid;
+      place-items:center;
+      gap:14px;
+      text-align:center;
+      min-height: 280px;
+    }
+    .result h2{ margin:0; font-size: clamp(22px, 3.4vw, 34px); }
+    .result p{ margin:0; opacity:.85; font-size:16px; max-width:46ch; }
+
+    .bearWrap{
+      width:min(420px, 92%);
+      aspect-ratio: 4 / 3;
+      position:relative;
+      margin-top: 6px;
+      border-radius: 22px;
+      background: radial-gradient(300px 200px at 50% 40%, rgba(255,255,255,.9), rgba(255,255,255,.35));
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: var(--soft);
+      overflow:hidden;
+    }
+    .bears{ position:absolute; inset:0; display:grid; place-items:center; }
+    .kisses{ position:absolute; inset:0; pointer-events:none; }
+    .kiss{
+      position:absolute;
+      font-size: 20px;
+      opacity:0;
+      transform: translate(-50%,-50%) scale(.7);
+      animation: popKiss 1.6s ease forwards;
+      filter: drop-shadow(0 10px 10px rgba(0,0,0,.18));
+    }
+    @keyframes popKiss{
+      0%{opacity:0; transform: translate(-50%,-50%) scale(.5) rotate(-8deg);}
+      18%{opacity:1; transform: translate(-50%,-50%) scale(1.05) rotate(8deg);}
+      100%{opacity:0; transform: translate(-50%,-90%) scale(.9) rotate(24deg);}
+    }
+
+    .confetti{ position:fixed; inset:0; pointer-events:none; z-index:999; }
+    .conf{
+      position:absolute;
+      width:10px; height:14px;
+      border-radius:3px;
+      opacity:.9;
+      transform: translate(-50%,-50%);
+      animation: fall 1.8s ease-out forwards;
+      box-shadow: 0 10px 18px rgba(0,0,0,.12);
+    }
+    @keyframes fall{
+      0%{ opacity:0; transform: translate(-50%,-10vh) rotate(0deg); }
+      10%{ opacity:1; }
+      100%{ opacity:0; transform: translate(calc(-50% + var(--dx)), 110vh) rotate(540deg); }
+    }
+
+    .hidden{ display:none !important; }
+
+    .alive{
+      position:fixed;
+      right:14px;
+      bottom:12px;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.7);
+      border:1px solid rgba(255,255,255,.7);
+      box-shadow: var(--soft);
+      font-weight:900;
+      z-index:9999;
+      user-select:none;
+    }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:18px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.7);
+      box-shadow: var(--soft);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 1000;
+      z-index: 10002;
+      opacity: 0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(-6px);
+    }
+
+    /* shake del panel */
+    @keyframes wiggle {
+      0%{ transform: translateX(0) rotate(0); }
+      15%{ transform: translateX(-3px) rotate(-.4deg); }
+      35%{ transform: translateX(4px) rotate(.35deg); }
+      60%{ transform: translateX(-2px) rotate(-.25deg); }
+      100%{ transform: translateX(0) rotate(0); }
+    }
+    .wiggle{ animation: wiggle .28s ease; }
+  </style>
+</head>
+
+<body>
+  <div class="hearts" id="hearts"></div>
+  <div class="confetti" id="confetti"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="cookies" id="cookies">
+    <div>
+      🍪 <span>Este sitio usa cookies</span>
+      <small>(Para detectar tu intento de clicar “NO” y reírnos un poquito.)</small>
+    </div>
+    <div class="cookieBtns">
+      <button class="cookieBtn" id="acceptCookies" type="button">Aceptar</button>
+      <button class="cookieBtn" id="declineCookies" type="button">Rechazar</button>
+    </div>
+  </div>
+
+  <div class="modal" id="captcha">
+    <div class="modalCard">
+      <div class="modalTitle">Verificación humana 🤖➡️🧑</div>
+      <div>Selecciona <b>todos los corazones</b> (spoiler: siempre falta uno 😈)</div>
+      <div class="grid" id="captchaGrid"></div>
+      <div class="modalBtns">
+        <button class="modalBtn" id="captchaClose" type="button">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="alive" id="alive">JS: …</div>
+
+  <div class="container">
+    <div class="card" id="card">
+      <div class="sparkle"></div>
+
+      <div class="top">
+        <div>
+          <h1 id="title">¿Quieres ser mi San Valentín? 💘</h1>
+          <p class="subtitle" id="subtitle">Prometo risas, mimos, ❤️… y mucha comidita.</p>
+        </div>
+        
+      </div>
+
+      <div class="stage">
+        <div class="panel" id="askPanel">
+          <p class="question">Elige con el corazón… pero el <b>NO</b> es un boss final 😈</p>
+
+          <div class="btnRow" id="btnRow">
+            <button class="yes" id="yesBtn" type="button">Sí 💖</button>
+            <button class="no" id="noBtn" type="button">No 💔</button>
+          </div>
+
+          <p class="hint" id="hint"></p>
+          <div class="tiny" id="noStats"></div>
+
+          <div class="meter" aria-label="Medidor de insistencia">
+            <div id="meterFill"></div>
+          </div>
+
+          <div class="boss" id="bossBox">
+            <div class="bossTitle">Boss Fight: <span id="bossName">NO</span> 🧟‍♂️</div>
+            <div class="bossBar"><div class="bossFill" id="bossFill"></div></div>
+            <div class="tiny" id="bossHint">Ataques disponibles: click en NO (si puedes).</div>
+          </div>
+
+          
+        </div>
+
+        <div class="panel result hidden" id="yesPanel">
+          <h2>¡SIIIII! 🥹💘</h2>
+          
+
+          <div class="bearWrap">
+            <div class="bears" id="bearScene">
+              <svg id="bearSvg" viewBox="0 0 520 390" width="100%" height="100%" aria-label="Ositos enamorados">
+                <defs>
+                  <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+                    <stop offset="0%" stop-color="rgba(255,255,255,.95)"/>
+                    <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+                  </radialGradient>
+                  <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="14" stdDeviation="10" flood-opacity=".22"/>
+                  </filter>
+                </defs>
+                <rect x="0" y="0" width="520" height="390" fill="url(#bg)"/>
+                <ellipse cx="260" cy="320" rx="210" ry="52" fill="rgba(0,0,0,.06)"/>
+
+                <g opacity=".35">
+                  <text x="70" y="90" font-size="32">💗</text>
+                  <text x="420" y="80" font-size="28">💞</text>
+                  <text x="450" y="220" font-size="26">💘</text>
+                  <text x="90" y="240" font-size="26">💖</text>
+                </g>
+
+                <g id="bearL" filter="url(#shadow)" transform="translate(150,185)">
+                  <ellipse cx="0" cy="88" rx="78" ry="84" fill="#caa27a"/>
+                  <ellipse cx="0" cy="100" rx="46" ry="50" fill="#e8caa7" opacity=".95"/>
+                  <circle cx="0" cy="0" r="72" fill="#caa27a"/>
+                  <circle cx="-48" cy="-56" r="22" fill="#caa27a"/>
+                  <circle cx="48" cy="-56" r="22" fill="#caa27a"/>
+                  <circle cx="-48" cy="-56" r="12" fill="#e8caa7" opacity=".95"/>
+                  <circle cx="48" cy="-56" r="12" fill="#e8caa7" opacity=".95"/>
+                  <ellipse cx="10" cy="18" rx="34" ry="26" fill="#e8caa7"/>
+                  <circle cx="22" cy="10" r="6" fill="#2b1b2a"/>
+                  <circle cx="-18" cy="-8" r="6" fill="#2b1b2a"/>
+                  <circle cx="18" cy="-6" r="6" fill="#2b1b2a"/>
+                  <circle cx="-34" cy="10" r="8" fill="#ff6b9a" opacity=".55"/>
+                  <circle cx="44" cy="18" r="8" fill="#ff6b9a" opacity=".55"/>
+                  <g id="armL" transform="translate(48,92) rotate(-10)">
+                    <ellipse cx="0" cy="0" rx="20" ry="42" fill="#caa27a"/>
+                    <circle cx="2" cy="34" r="12" fill="#caa27a"/>
+                  </g>
+                </g>
+
+                <g id="bearR" filter="url(#shadow)" transform="translate(370,185)">
+                  <ellipse cx="0" cy="88" rx="78" ry="84" fill="#d7b5ff"/>
+                  <ellipse cx="0" cy="100" rx="46" ry="50" fill="#f0dcff" opacity=".95"/>
+                  <circle cx="0" cy="0" r="72" fill="#d7b5ff"/>
+                  <circle cx="-48" cy="-56" r="22" fill="#d7b5ff"/>
+                  <circle cx="48" cy="-56" r="22" fill="#d7b5ff"/>
+                  <circle cx="-48" cy="-56" r="12" fill="#f0dcff" opacity=".95"/>
+                  <circle cx="48" cy="-56" r="12" fill="#f0dcff" opacity=".95"/>
+                  <ellipse cx="-10" cy="18" rx="34" ry="26" fill="#f0dcff"/>
+                  <circle cx="-22" cy="10" r="6" fill="#2b1b2a"/>
+                  <circle cx="-18" cy="-6" r="6" fill="#2b1b2a"/>
+                  <circle cx="18" cy="-8" r="6" fill="#2b1b2a"/>
+                  <circle cx="-44" cy="18" r="8" fill="#ff6b9a" opacity=".55"/>
+                  <circle cx="34" cy="10" r="8" fill="#ff6b9a" opacity=".55"/>
+                  <g id="armR" transform="translate(-48,92) rotate(10)">
+                    <ellipse cx="0" cy="0" rx="20" ry="42" fill="#d7b5ff"/>
+                    <circle cx="-2" cy="34" r="12" fill="#d7b5ff"/>
+                  </g>
+                </g>
+
+                <g id="kissMouth" opacity="0">
+                  <text x="254" y="190" font-size="30">💋</text>
+                </g>
+              </svg>
+            </div>
+            <div class="kisses" id="kisses"></div>
+          </div>
+
+          <div class="tiny">Final feliz ✅ (y el NO se fue a terapia).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const alive = document.getElementById("alive");
+    window.addEventListener("error", (e) => {
+      alive.textContent = "JS: ERROR (mira consola)";
+      console.error("JS error:", e.message, e.error);
+    });
+
+    window.addEventListener("load", () => {
+      alive.textContent = "JS: OK ✅";
+
+      // ===== audio beeps =====
+      let audioCtx = null;
+      function beep(freq=700, ms=40){
+        try{
+          if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = "sine";
+          o.frequency.value = freq;
+          g.gain.value = 0.03;
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start();
+          setTimeout(()=>o.stop(), ms);
+        }catch(_){}
+      }
+
+      // ===== Hearts =====
+      const hearts = document.getElementById("hearts");
+      function spawnHeart(){
+        const h = document.createElement("div");
+        h.className = "heart";
+        const emojis = ["💗","💖","💘","💝","💞","💕","❤️‍🔥"];
+        h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        h.style.left = (Math.random()*100) + "vw";
+        h.style.bottom = (-10 - Math.random()*20) + "vh";
+        h.style.fontSize = (14 + Math.random()*22) + "px";
+        const dur = 4 + Math.random()*6;
+        h.style.animationDuration = dur + "s";
+        hearts.appendChild(h);
+        setTimeout(()=>h.remove(), dur*1000);
+      }
+      setInterval(spawnHeart, 220);
+      for(let i=0;i<14;i++) setTimeout(spawnHeart, i*140);
+
+      // ===== UI helpers =====
+      const askPanel = document.getElementById("askPanel");
+      const card = document.getElementById("card");
+      const toast = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg){
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(()=>toast.classList.remove("show"), 1100);
+      }
+      function wiggle(){
+        askPanel.classList.remove("wiggle");
+        void askPanel.offsetWidth;
+        askPanel.classList.add("wiggle");
+      }
+      function clamp(v, min, max){ return Math.max(min, Math.min(max, v)); }
+
+      // ===== captcha troll =====
+      const captcha = document.getElementById("captcha");
+      const captchaGrid = document.getElementById("captchaGrid");
+      const captchaClose = document.getElementById("captchaClose");
+      function openCaptcha(){
+        captchaGrid.innerHTML = "";
+        const items = ["💗","🧠","💖","🐻","💘","🍪","💞","🎭","💝"];
+        // barajar
+        for(let i=items.length-1;i>0;i--){
+          const j = Math.floor(Math.random()*(i+1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+        items.forEach((x, idx)=>{
+          const t = document.createElement("div");
+          t.className = "tile";
+          t.textContent = x;
+          t.addEventListener("click", ()=>{
+            // imposible de completar: se ríe
+            t.textContent = "😈";
+            showToast("¡Casi! (Mentira.)");
+            beep(420, 55);
+          });
+          captchaGrid.appendChild(t);
+        });
+        captcha.classList.add("show");
+        // auto-cierre
+        setTimeout(()=>captcha.classList.remove("show"), 2200);
+      }
+      captchaClose.addEventListener("click", ()=>captcha.classList.remove("show"));
+
+      // ===== cookies troll =====
+      const cookies = document.getElementById("cookies");
+      const acceptCookies = document.getElementById("acceptCookies");
+      const declineCookies = document.getElementById("declineCookies");
+      function showCookies(){
+        cookies.classList.add("show");
+        // a veces se mueve un pelín
+        cookies.style.left = (50 + (Math.random()*4-2)) + "%";
+      }
+      function hideCookies(){
+        cookies.classList.remove("show");
+      }
+      function cookiesDodge(ev){
+        // el banner se desplaza como si fuese otro "NO"
+        const dx = (Math.random()*2-1) * 120;
+        cookies.style.transform = `translateX(-50%) translateX(${dx.toFixed(0)}px)`;
+        beep(520, 35);
+        showToast("🍪: no me atrapas");
+        setTimeout(()=>cookies.style.transform = "translateX(-50%)", 420);
+      }
+      acceptCookies.addEventListener("pointerdown", (ev)=>{ ev.preventDefault(); cookiesDodge(ev); }, {passive:false});
+      declineCookies.addEventListener("pointerdown", (ev)=>{ ev.preventDefault(); cookiesDodge(ev); }, {passive:false});
+
+      // ===== Buttons =====
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const btnRow = document.getElementById("btnRow");
+      const hint = document.getElementById("hint");
+      const noStats = document.getElementById("noStats");
+      const meterFill = document.getElementById("meterFill");
+      const tinyTip = document.getElementById("tinyTip");
+
+      const bossBox = document.getElementById("bossBox");
+      const bossFill = document.getElementById("bossFill");
+      const bossHint = document.getElementById("bossHint");
+
+      let noAttempts = 0;
+      let phraseIndex = 0;
+      let swapped = false;
+      let clones = [];
+      let bossHP = 100;
+      let yesNudgeTimer = null;
+
+      const noPhrases = [
+        "No 💔","¿Seguro? 😳","Uy… casi 😅","Nope 🏃‍♂️💨","Inténtalo 🤭",
+        "Te veo venir 👀","Nah 😜","Imposible 😇","Error 404: NO",
+        "NO.exe dejó de responder 🫠","No pero con cariño 💀","Nice try 😈"
+      ];
+      const trollToasts = [
+        "Casi, pero no 😇","JA 😈","Buen intento 👀","No no no no 🙃","Te falta velocidad 🏃‍♂️💨",
+        "Plot twist: trampa 🎭","El NO está en modo ninja 🥷","Eso fue adorable 🥺 (pero no)"
+      ];
+
+      function nextNoPhrase(){
+        noBtn.textContent = noPhrases[phraseIndex];
+        phraseIndex = (phraseIndex + 1) % noPhrases.length;
+      }
+
+      function setMeter(){
+        const pct = clamp((noAttempts / 22) * 100, 0, 100);
+        meterFill.style.width = pct + "%";
+      }
+
+      function buffYes(){
+        const scale = 1 + Math.min(noAttempts, 18) * 0.02;
+        yesBtn.style.transform = `scale(${scale.toFixed(3)})`;
+        yesBtn.style.boxShadow = `0 18px 38px rgba(0,0,0,.18)`;
+        yesBtn.style.filter = `brightness(${(1 + Math.min(noAttempts, 12)*0.02).toFixed(2)})`;
+
+        if(noAttempts === 6) yesBtn.textContent = "Sí 💖 (fácil)";
+        if(noAttempts === 12) yesBtn.textContent = "Sí 💖 (pls)";
+        if(noAttempts === 18) yesBtn.textContent = "Sí 💖 (YA)";
+      }
+
+      function moveWithinRow(el, clientX, clientY){
+        const rect = btnRow.getBoundingClientRect();
+        const b = el.getBoundingClientRect();
+        const padding = 6;
+        const maxX = Math.max(padding, rect.width - b.width - padding);
+        const maxY = Math.max(padding, rect.height - b.height - padding);
+
+        const currentX = (b.left + b.width/2) - rect.left;
+        const currentY = (b.top + b.height/2) - rect.top;
+
+        const mouseX = clientX - rect.left;
+        const mouseY = clientY - rect.top;
+
+        const dx = currentX - mouseX;
+        const dy = currentY - mouseY;
+        const push = 140 + Math.random()*110;
+        const mag = Math.hypot(dx, dy) || 1;
+
+        // dash + teleport random
+        let newX = currentX + (dx/mag)*push + (Math.random()*70 - 35);
+        let newY = currentY + (dy/mag)*(push*0.55) + (Math.random()*50 - 25);
+
+        // teleports (nuclear)
+        if(Math.random() < 0.26){
+          newX = padding + Math.random()*(maxX - padding);
+          newY = padding + Math.random()*(maxY - padding);
+        }
+
+        newX = clamp(newX, padding, maxX);
+        newY = clamp(newY, padding, maxY);
+
+        el.style.left = newX + "px";
+        el.style.top  = newY + "px";
+        el.style.transform = `rotate(${(Math.random()*28-14).toFixed(1)}deg)`;
+      }
+
+      function maybeSwapLabels(){
+        if(swapped) return;
+        swapped = true;
+        const yesText = yesBtn.textContent;
+        const noText  = noBtn.textContent;
+        yesBtn.textContent = noText.replace("💔","😇");
+        noBtn.textContent  = yesText.replace("💖","💀");
+        showToast("Intercambio de roles 😈");
+        setTimeout(()=>{
+          yesBtn.textContent = yesText;
+          noBtn.textContent = noText;
+          swapped = false;
+        }, 900);
+      }
+
+      function fakeTurnIntoYes(){
+        const original = noBtn.textContent;
+        noBtn.textContent = "Sí 😇";
+        noBtn.style.filter = "brightness(1.18)";
+        showToast("Ups… ¿era Sí? 😳");
+        setTimeout(()=>{
+          noBtn.textContent = original;
+          noBtn.style.filter = "";
+        }, 520);
+      }
+
+      function spawnNoClones(n=3){
+        // limpiar clones viejos
+        clones.forEach(c=>c.remove());
+        clones = [];
+        for(let i=0;i<n;i++){
+          const c = document.createElement("button");
+          c.className = "cloneNo";
+          c.type = "button";
+          c.textContent = (Math.random()<.5) ? "No 🙅‍♂️" : "NO 😈";
+          btnRow.appendChild(c);
+          c.style.left = (20 + Math.random()*220) + "px";
+          c.style.top  = (40 + Math.random()*70) + "px";
+          c.addEventListener("pointerdown", (ev)=>{
+            if(document.body.classList.contains("mode-yes")) return;
+            ev.preventDefault(); ev.stopPropagation();
+            beep(520, 35);
+            showToast("Ese era falso 😇");
+            wiggle();
+            moveWithinRow(c, ev.clientX, ev.clientY);
+          }, {passive:false});
+          clones.push(c);
+        }
+        // se autodestruyen
+        setTimeout(()=>{
+          clones.forEach(c=>c.remove());
+          clones = [];
+        }, 1800);
+      }
+
+      function nuclearGlitch(){
+        card.classList.add("glitchy");
+        showToast("GLITCH MODE ⚠️");
+        setTimeout(()=>card.classList.remove("glitchy"), 900);
+      }
+
+      function maybeYesNudge(){
+        // el Sí se “acerca” un poquito al centro (suave, no persecución total)
+        clearTimeout(yesNudgeTimer);
+        if(noAttempts < 8) return;
+        yesNudgeTimer = setTimeout(()=>{
+          const rect = btnRow.getBoundingClientRect();
+          const y = yesBtn.getBoundingClientRect();
+          // objetivo: un poco más hacia donde está el NO (pero no exagerado)
+          const targetX = rect.left + rect.width*0.22;
+          const dx = clamp((targetX - y.left) * 0.06, -14, 14);
+          yesBtn.style.transform = `translateX(${dx.toFixed(0)}px) scale(${(1+Math.min(noAttempts,18)*0.02).toFixed(2)})`;
+        }, 180);
+      }
+
+      function bossModeMaybe(){
+        if(noAttempts >= 10 && !bossBox.classList.contains("show")){
+          bossBox.classList.add("show");
+          bossHint.textContent = "El NO se alimenta de tus clicks fallidos 😈";
+          showToast("BOSS FIGHT ACTIVADO");
+        }
+        if(bossBox.classList.contains("show")){
+          // Boss “pierde” vida cuando intentas clicarlo (pero se cura un poco aleatoriamente)
+          bossHP = clamp(bossHP - (3 + Math.random()*4), 0, 100);
+          if(Math.random() < 0.25) bossHP = clamp(bossHP + 4, 0, 100);
+          bossFill.style.width = bossHP.toFixed(0) + "%";
+          if(bossHP <= 12){
+            bossHint.textContent = "El NO está débil… ¡remátalo con un SÍ! 💖";
+          }
+        }
+      }
+
+      function escalationText(){
+        if(noAttempts === 3){
+          hint.innerHTML = "El <b>NO</b> te ha analizado. Resultado: <b>peligro</b> 😈";
+          tinyTip.innerHTML = "Tip: el <b>SÍ</b> NO hace parkour.";
+        } else if(noAttempts === 6){
+          hint.innerHTML = "El <b>NO</b> ha desbloqueado: <i>teletransporte</i> 🌀";
+        } else if(noAttempts === 9){
+          hint.innerHTML = "El <b>NO</b> está llamando a su abogado.";
+          showToast("📞 Llamando…");
+        } else if(noAttempts === 12){
+          hint.innerHTML = "Ok, ya estamos en modo <b>nuclear</b> ☢️";
+          nuclearGlitch();
+        } else if(noAttempts === 15){
+          hint.innerHTML = "Te voy a poner un captcha… por pesada/o 😇";
+          openCaptcha();
+        } else if(noAttempts === 18){
+          hint.innerHTML = "Banner de cookies: activado 🍪";
+          showCookies();
+        } else if(noAttempts >= 21){
+          hint.innerHTML = "El <b>NO</b> está en <b>modo pánico</b>. El <b>SÍ</b> te espera 🥺💖";
+          tinyTip.innerHTML = "Último tip: el <b>SÍ</b> es la respuesta correcta 😈";
+        }
+      }
+
+      // posición inicial
+      const rowRect = btnRow.getBoundingClientRect();
+      noBtn.style.left = Math.min(210, rowRect.width - 120) + "px";
+      noBtn.style.top = "0px";
+      nextNoPhrase();
+
+      // ===== NUCLEAR TROLL: SOLO al intentar clicar NO =====
+      noBtn.addEventListener("pointerdown", (ev)=>{
+        if(document.body.classList.contains("mode-yes")) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+
+        noAttempts++;
+        noStats.textContent = `Intentos de “No”: ${noAttempts}`;
+        setMeter();
+        buffYes();
+        wiggle();
+        maybeYesNudge();
+
+        // frase loop
+        nextNoPhrase();
+
+        // se mueve el NO (y a veces doble salto)
+        moveWithinRow(noBtn, ev.clientX, ev.clientY);
+        if(Math.random() < 0.24){
+          setTimeout(()=>moveWithinRow(noBtn, ev.clientX+60, ev.clientY-40), 120);
+        }
+
+        // efectos troll
+        beep(740 + Math.random()*220, 35);
+        showToast(trollToasts[Math.floor(Math.random()*trollToasts.length)]);
+
+        // prob extra (aumenta con intentos)
+        const p = Math.min(0.20 + noAttempts*0.03, 0.92);
+
+        if(Math.random() < p*0.40) fakeTurnIntoYes();
+        if(Math.random() < p*0.30) maybeSwapLabels();
+        if(noAttempts >= 5 && Math.random() < p*0.45) spawnNoClones(2 + Math.floor(Math.random()*4));
+        if(Math.random() < p*0.22) nuclearGlitch();
+        if(noAttempts >= 8 && Math.random() < p*0.20) openCaptcha();
+        if(noAttempts >= 10) bossModeMaybe();
+
+        escalationText();
+
+        // troll “inversión” ocasional: el NO intenta “empujar” el SÍ
+        if(noAttempts >= 14 && Math.random() < 0.28){
+          yesBtn.style.transform = `translateX(${(Math.random()*20-10).toFixed(0)}px) scale(${(1+Math.min(noAttempts,18)*0.02).toFixed(2)})`;
+          showToast("El NO empujó al SÍ 😈");
+        }
+      }, {passive:false});
+
+      // ===== YES =====
+      const yesPanel = document.getElementById("yesPanel");
+      const confetti = document.getElementById("confetti");
+      const kisses = document.getElementById("kisses");
+
+      function burstConfetti(){
+        const pieces = 110;
+        for(let i=0;i<pieces;i++){
+          const c = document.createElement("div");
+          c.className = "conf";
+          c.style.left = (Math.random()*100) + "vw";
+          c.style.top  = (-5 - Math.random()*15) + "vh";
+          const hue = Math.floor(Math.random()*360);
+          c.style.background = `hsl(${hue} 90% 60%)`;
+          c.style.setProperty("--dx", ((Math.random()*2-1)*260).toFixed(0) + "px");
+          c.style.animationDuration = (1.4 + Math.random()*1.2).toFixed(2) + "s";
+          confetti.appendChild(c);
+          setTimeout(()=>c.remove(), 2400);
+        }
+      }
+
+      function popKisses(){
+        const emojis = ["💋","💘","💕","💗","💞","💖","❤️‍🔥"];
+        for(let i=0;i<14;i++){
+          const k = document.createElement("div");
+          k.className = "kiss";
+          k.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+          k.style.left = (36 + Math.random()*28) + "%";
+          k.style.top  = (50 + Math.random()*20) + "%";
+          k.style.animationDelay = (i*0.09) + "s";
+          k.style.fontSize = (18 + Math.random()*22).toFixed(0) + "px";
+          kisses.appendChild(k);
+          setTimeout(()=>k.remove(), 2200);
+        }
+      }
+
+      function animateBears(){
+        const svg = document.getElementById("bearSvg");
+        const bearL = svg.querySelector("#bearL");
+        const bearR = svg.querySelector("#bearR");
+        const armL  = svg.querySelector("#armL");
+        const armR  = svg.querySelector("#armR");
+        const kissMouth = svg.querySelector("#kissMouth");
+
+        const start = performance.now();
+        const duration = 1600;
+
+        function easeOutBack(t){
+          const c1 = 1.70158, c3 = c1 + 1;
+          return 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2);
+        }
+        function lerp(a,b,t){ return a+(b-a)*t; }
+
+        function frame(now){
+          const t = Math.min(1, (now-start)/duration);
+          const e = easeOutBack(t);
+
+          const lX = lerp(150, 205, e);
+          const rX = lerp(370, 315, e);
+          bearL.setAttribute("transform", `translate(${lX},185)`);
+          bearR.setAttribute("transform", `translate(${rX},185)`);
+
+          const a1 = lerp(-10, -38, e);
+          const a2 = lerp(10, 38, e);
+          armL.setAttribute("transform", `translate(48,92) rotate(${a1})`);
+          armR.setAttribute("transform", `translate(-48,92) rotate(${a2})`);
+
+          if(t > 0.55) kissMouth.setAttribute("opacity", ((t-0.55)/0.25).toFixed(2));
+          if(t < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+
+      yesBtn.addEventListener("click", ()=>{
+        document.body.classList.add("mode-yes");
+        hideCookies();
+        captcha.classList.remove("show");
+        clones.forEach(c=>c.remove()); clones = [];
+
+        askPanel.classList.add("hidden");
+        yesPanel.classList.remove("hidden");
+        showToast("Decisión correcta 😇💘");
+        beep(880, 70); setTimeout(()=>beep(660, 70), 90); setTimeout(()=>beep(990, 70), 190);
+
+        burstConfetti();
+        animateBears();
+        popKisses();
+        setTimeout(popKisses, 900);
+        setTimeout(burstConfetti, 700);
+      });
+    });
+  </script>
+</body>
+</html>
+
+
